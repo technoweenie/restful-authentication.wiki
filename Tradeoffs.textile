@@ -113,13 +113,13 @@ for urls, database expressions (the at sign, technically reserved in a url, will
 survive in most browsers).  If you want to be more permissive:
 
 *  "URL-legal characters":http://www.blooberry.com/indexdot/html/topics/urlencoding.htm are 
-    <code><nowiki>-_.!~*'()</nowiki></code>
+    <nowiki><code>-_.!~*'()</code></nowiki>
 
 *  "XML-legal characters":http://www.sklar.com/blog/archives/96-XML-vs.-Control-Characters.html are 
-   <code><nowiki>Char ::= #x9 | #xA | #xD | [#x20-#xD7FF] | [#xE000-#xFFFD] | [#x10000-#x10FFFF]</nowiki></code>
+   <nowiki><code>Char ::= #x9 | #xA | #xD | [#x20-#xD7FF] | [#xE000-#xFFFD] | [#x10000-#x10FFFF]</code></nowiki>
 
 *  "Email-address legal characters":http://tools.ietf.org/html/rfc2822#section-3.4.1 are 
-    <code><nowiki>0-9a-zA-Z!#\$%\&\'\*\+_/=\?^\-`\{|\}~\.</nowiki></code>
+    <nowiki><code>0-9a-zA-Z!#\$%\&\'\*\+_/=\?^\-`\{|\}~\.</code></nowiki>
     but see "this discussion of what is sane":http://www.regular-expressions.info/email.html (as opposed to legal)
 
 We restrict email addresses to match only those actually seen in the wild,
