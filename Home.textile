@@ -121,7 +121,8 @@ To use:
 
 
 ===========================================================================
-h2(POST-INSTALL) After installing
+<a id="POST-INSTALL"/> </a>
+h2. After installing
 
 The below assumes a Model named 'User' and a Controller named 'Session'; please
 alter to suit. There are additional security minutae in notes/README-Tradeoffs
