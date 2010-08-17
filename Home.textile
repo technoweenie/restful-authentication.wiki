@@ -1,5 +1,7 @@
-This is a widely-used plugin that provides a foundation for securely managing
-user authentication:
+h1. Restful Authentication Generator
+
+This widely-used plugin provides a foundation for securely managing user
+authentication:
 * Login / logout
 * Secure password handling
 * Account activation by validating email
@@ -72,9 +74,9 @@ The new password encryption (using a site key salt and stretching) will break
 existing user accounts' passwords.  We recommend you use the --old-passwords
 option or write a migration tool and submit it as a patch.
 
----------------------------------------------------------------------------
+***************************************************************************
 <a id="INSTALL"/> </a>
-h2. Restful Authentication Generator
+h2. Installation
 
 This is a basic restful authentication generator for rails, taken from
 acts as authenticated.  Currently it requires Rails 1.2.6 or above.
@@ -120,7 +122,7 @@ To use:
 * --skip-routes: Don't generate a resource line in config/routes.rb
 
 
-===========================================================================
+***************************************************************************
 <a id="POST-INSTALL"/> </a>
 h2. After installing
 
