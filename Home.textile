@@ -136,16 +136,22 @@ alter to suit. There are additional security minutae in notes/README-Tradeoffs
   @  map.signout '/logout', :controller => 'session', :action => 'destroy' @
 
 * With @--include-activation@, also add to your @config/routes.rb@:
-  @  map.activate '/activate/:activation_code', :controller => 'users', :action => 'activate', :activation_code => nil) @
+
+    map.activate '/activate/:activation_code', :controller => 'users', :action => 'activate', :activation_code => nil) 
+
   and add an observer to @config/environment.rb@:
-  @  config.active_record.observers = :users_observer@
+
+    config.active_record.observers = :users_observer
 
 * With @--stateful@, add an observer to config/environment.rb:
-  @  config.active_record.observers = :user_observer @
+
+    config.active_record.observers = :user_observer
+
   and modify the users resource line to read
-  @  map.resources :users, :member => { :suspend   => :put,
+
+    map.resources :users, :member => { :suspend   => :put,
                                        :unsuspend => :put,
-                                       :purge     => :delete } @
+                                       :purge     => :delete } 
 
 * If you use a public repository for your code (such as github, rubyforge,
   gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like
