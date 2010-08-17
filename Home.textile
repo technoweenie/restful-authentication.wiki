@@ -18,10 +18,15 @@ Several features were updated in May, 2008.
 
 ***************************************************************************
 
+h2. Issue Tracker
+
 Please submit any bugs or annoyances on the lighthouse tracker at
 * "http://rails_security.lighthouseapp.com/projects/15332-restful_authentication/overview":http://rails_security.lighthouseapp.com/projects/15332-restful_authentication/overview
 
 ***************************************************************************
+
+h2. Documentation
+
 This page has notes on
 * "Installation":#INSTALL
 * "New Features":#AWESOME
@@ -47,6 +52,7 @@ These best version of the release notes are in the notes/ directory in the
 from there.
 
 ***************************************************************************
+
 <a id="AWESOME"/> </a>
 h2. Exciting new features
 
@@ -91,9 +97,10 @@ option or write a migration tool and submit it as a patch.  See the
 
 h3. Validations
 
-By default, 
+By default, email and usernames are validated against a somewhat strict pattern; your users' values may be now illegal.  Adjust to suit.
 
 ***************************************************************************
+
 <a id="INSTALL"/> </a>
 h2. Installation
 
