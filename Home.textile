@@ -52,8 +52,7 @@ h3. Stories
 There are now RSpec stories that allow expressive, enjoyable tests for the
 authentication code.
 
-The flexible code for resource testing came out of code from Ben Mabey
-http://www.benmabey.com/2008/02/04/rspec-plain-text-stories-webrat-chunky-bacon/
+The flexible code for resource testing came out of code from "Ben Mabey":http://www.benmabey.com/2008/02/04/rspec-plain-text-stories-webrat-chunky-bacon/
 
 
 * Modularize to match security design patterns:
