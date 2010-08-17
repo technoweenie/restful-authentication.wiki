@@ -148,8 +148,12 @@ To use the generator:
   (Needs the "acts_as_state_machine plugin":http://elitists.textdriven.com/svn/plugins/acts_as_state_machine/,
   but new installs should probably run with @--aasm@ instead.)
 
-* --aasm: Works the same as stateful but uses the "updated aasm gem":http://github.com/rubyist/aasm/tree/master
-  add @config.gem "rubyist-aasm", :lib => "aasm", :source => "http://gems.github.com"@ to @config/environment.rb@ for use in projects that use rails >=2.1.0
+* --aasm: Works the same as stateful but uses the "updated aasm gem":http://github.com/rubyist/aasm/tree/master<br />
+  Add
+  <pre><code>
+  config.gem "rubyist-aasm", :lib => "aasm", :source => "http://gems.github.com"
+  </code></pre>
+  to @config/environment.rb@ for use in projects that use rails >=2.1.0
 
 * --rspec: Generate RSpec tests and Stories in place of standard rails tests.
   This requires the
