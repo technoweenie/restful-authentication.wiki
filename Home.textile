@@ -98,6 +98,8 @@ module Dependencies
 end
 </code></pre>
 
+An easier solution is to simply rename vendor/plugins/authentication-plugin to vendor/plugins/authentication
+
 h2. Non-backwards compatible Changes
 
 Here are a few changes in the May 2008 release that increase "Defense in Depth"
