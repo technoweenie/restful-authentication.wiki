@@ -41,9 +41,9 @@ These best version of the release notes are in the notes/ directory in the
 -- look there for the latest version.  The wiki versions are taken (manually)
 from there.
 
-===========================================================================
-
-h2(AWESOME). Exciting new features
+***************************************************************************
+<a id="AWESOME"/> </a>
+h2. Exciting new features
 
 h3. Stories
 
@@ -62,9 +62,9 @@ http://www.benmabey.com/2008/02/04/rspec-plain-text-stories-webrat-chunky-bacon/
 * Leave a flexible framework that will play nicely with other access control / policy definition / trust metric plugins
 
 
-===========================================================================
-
-h2(COMPATIBILITY). Breaks with backwards compatibility
+***************************************************************************
+<a id="COMPATIBILITY"/> </a>
+h2. Breaks with backwards compatibility
 
 h3. Passwords
 
@@ -72,9 +72,9 @@ The new password encryption (using a site key salt and stretching) will break
 existing user accounts' passwords.  We recommend you use the --old-passwords
 option or write a migration tool and submit it as a patch.
 
-===========================================================================
-
-h2(INSTALL). Restful Authentication Generator
+---------------------------------------------------------------------------
+<a id="INSTALL"/> </a>
+h2. Restful Authentication Generator
 
 This is a basic restful authentication generator for rails, taken from
 acts as authenticated.  Currently it requires Rails 1.2.6 or above.
