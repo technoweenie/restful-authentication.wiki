@@ -17,6 +17,13 @@ While a "classic" (backward-compatible) version may be found in
   !! important: if you upgrade your site, existing user account !!
   !! passwords will stop working unless you use --old-passwords !!
 
+***************************************************************************
+
+There is a lighthouse tracker for this plugin at
+* http://rails_security.lighthouseapp.com/projects/15332-restful_authentication/overview
+Please submit any bugs or annoyances over there.
+
+***************************************************************************
 This page has notes on
 * "Installation":#INSTALL
 * "Compatibility Warning":#COMPATIBILITY
