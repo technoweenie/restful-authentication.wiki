@@ -177,7 +177,9 @@ The below assumes a Model named 'User' and a Controller named 'Session'; please
 alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
 -- only the paranoid or the curious need bother, though.
 
-* Add these familiar login URLs to your @config/routes.rb@ if you like:
+h3.  Add named routes and pretty URLs:
+
+Add these familiar login URLs to your @config/routes.rb@ if you like:
 
     <pre><code> 
     map.signup  '/signup', :controller => 'users',   :action => 'new' 
@@ -185,22 +187,42 @@ alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
     map.logout '/logout', :controller => 'session', :action => 'destroy' 
     </code></pre>
 
-* With @--include-activation@, also add to your @config/routes.rb@:
+If you used @--include-activation@, also include a route for the activation URL:
 
     <pre><code> 
-    map.activate '/activate/:activation_code', :controller => 'users', :action => 'activate', :activation_code => nil 
+    map.activate '/activate/:activation_code', 
+           :controller => 'users', 
+           :action => 'activate', 
+           :activation_code => nil 
     </code></pre> 
 
-  and add an observer to @config/environment.rb@:
+h3.  Add an observer to generate activation codes
+
+If you generated with @--include-activation@, @--stateful@ or @--aasm@, you'll need to enable an observer to catch record-creation and record-modification events.  In @config/environment.rb@:
 
     <pre><code> 
     config.active_record.observers = :user_observer
     </code></pre> 
 
-  Pay attention, may be this is not an issue for everybody, but if you should
-  have problems, that the sent activation_code does match with that in the
-  database stored, reload your user object before sending its data through email
-  something like:
+
+h3.  Add restful routes for suspend, unsuspend and purge
+
+If you used @--stateful@ or @--aasm@ when generation, you need to ensure that a link to suspend_path and friends will use the correct HTTP POST-like method. Modify the users resource line in @config/routes.rb@ to read:
+
+   <pre><code>  
+    map.resources :users, :member => { :suspend   => :put,
+                                       :unsuspend => :put,
+                                       :purge     => :delete } 
+   </code></pre>
+
+h3. Activation code does not match?
+
+There have been some reports that the sent activation_code does not match
+with the one stored in the database.  If this is happening to you, two solutions 
+exist for this:  [[Switching from --stateful to --aasm]] is one that is reported to do the job, and 
+forcing a reload of the user object prior to the email send is another.  
+
+You can force a reload something like this:
 
     <pre><code> 
     class UserObserver < ActiveRecord::Observer
@@ -215,22 +237,15 @@ alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
     end
     </code></pre>
 
+h3. IMPORTANT Security Recommendation:
 
-* With @--stateful@, add an observer to config/environment.rb:
+If you use a public repository for your code (such as github, rubyforge,
+gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like
+'/config/initializers/site_keys.rb' to your .gitignore or do the svn ignore
+dance), but make sure you DO keep it backed up somewhere safe.
 
-    <pre><code> 
-    config.active_record.observers = :user_observer
-    </code></pre>
+h3. Logging in with either username or email
 
-  and modify the users resource line to read
+Some people like to allow logging in with email address OR username.  If you're using --stateful or --aasm, see "this gist":http://gist.github.com/16529 
 
-    map.resources :users, :member => { :suspend   => :put,
-                                       :unsuspend => :put,
-                                       :purge     => :delete } 
-
-* If you use a public repository for your code (such as github, rubyforge,
-  gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like
-  '/config/initializers/site_keys.rb' to your .gitignore or do the svn ignore
-  dance), but make sure you DO keep it backed up somewhere safe.
-
-* See "this gist":http://gist.github.com/16529 if you want to allow login from both username and email and if you are using the stateful option when generating the plugin files. If you're not using the stateful option check "this gist":http://gist.github.com/42980 
+If you're not using the stateful option check "this gist":http://gist.github.com/42980 
