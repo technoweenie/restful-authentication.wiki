@@ -1,4 +1,3 @@
-
 Potential Ingredients for a trust metric
 
 h2. Reputation
@@ -32,7 +31,7 @@ h2. Commitment
 * send_me_one_cent a micropayment
 ** shows commitment
 ** secondary validation from payment system
-** offsets rist
+** offsets risk
 
 h2. Identity Binding
 
