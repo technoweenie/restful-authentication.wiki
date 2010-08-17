@@ -102,7 +102,7 @@ If you're using git as your source control, be aware that just checking out the 
 
 To use the generator:
 
-  ./script/generate authenticated user sessions \
+bc.  ./script/generate authenticated user sessions \
     --include-activation \
     --stateful \
     --rspec \
@@ -118,10 +118,10 @@ To use the generator:
   controller that handles the actual login/logout function on the site.
   (probably: "Session").
 
-* --include-activation: Generates the code for a ActionMailer and its respective
+* @--include-activation@: Generates the code for a ActionMailer and its respective
   Activation Code through email.
 
-* --stateful: Builds in support for acts_as_state_machine and generates
+* @--stateful@: Builds in support for acts_as_state_machine and generates
   activation code.  (@--stateful@ implies @--include-activation@). Based on the
   idea at "http://www.vaporbase.com/postings/stateful_authentication":http://www.vaporbase.com/postings/stateful_authentication. Passing
   @--skip-migration@ will skip the user migration, and @--skip-routes@ will skip
@@ -129,25 +129,25 @@ To use the generator:
   (Needs the "acts_as_state_machine plugin":http://elitists.textdriven.com/svn/plugins/acts_as_state_machine/,
   but new installs should probably run with @--aasm@ instead.)
 
-* --aasm: Works the same as stateful but uses the "updated aasm gem":http://github.com/rubyist/aasm/tree/master<br />
+* @--aasm@: Works the same as stateful but uses the "updated aasm gem":http://github.com/rubyist/aasm/tree/master<br />
   Add
   <pre><code>
   config.gem "rubyist-aasm", :lib => "aasm", :source => "http://gems.github.com"
   </code></pre>
   to @config/environment.rb@ for use in projects that use rails >=2.1.0
   
-* --rspec: Generate RSpec tests and Stories in place of standard rails tests.
+* @--rspec@: Generate RSpec tests and Stories in place of standard rails tests.
   This requires the
     "RSpec and Rspec-on-rails plugins":http://rspec.info/
   (make sure you "./script/generate rspec" after installing RSpec.)  The rspec
   and story suite are much more thorough than the rails tests, and changes are
   unlikely to be backported.
   
-* --old-passwords: Use the older password scheme (see [[#COMPATIBILITY]], above)
+* @--old-passwords@: Use the older password scheme (see [[#COMPATIBILITY]], above)
 
-* --skip-migration: Don't generate a migration file for this model
+* @--skip-migration@: Don't generate a migration file for this model
 
-* --skip-routes: Don't generate a resource line in @config/routes.rb@
+* @--skip-routes@: Don't generate a resource line in @config/routes.rb@
 
 h2. After installing <a name="POST-INSTALL"></a>
 
