@@ -12,6 +12,8 @@ From
 * http://agilewebdevelopment.com/plugins/tag/security
 * http://www.vaporbase.com/postings/Authorization_in_Rails
 
+Another list:
+* http://steffenbartsch.com/blog/2008/08/rails-authorization-plugins/
 
 == maybe ==================================================================
 
