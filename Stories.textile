@@ -1,7 +1,5 @@
-h1. Stories
 If you are trying to run the stories out of the box, keep in mind you need to have done all of the post install actions first. Also, you will need a root path in your routes, e.g., uncomment and add a welcome controller if you don't already have one:
 <pre><code>
-  # You can have the root of your site routed with map.root -- just remember to delete public/index.html.
   map.root :controller => "welcome"
 </code></pre>
 
