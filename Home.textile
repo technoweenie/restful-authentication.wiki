@@ -26,6 +26,7 @@ This page has notes on
 See the "wiki":http://github.com/technoweenie/restful-authentication/wikis/home
 (or the notes/ directory) if you want to learn more about:
 
+* "Extensions, Addons and Compatibility with other rails modules":addons
 * "Security Design Patterns":security-patterns with "snazzy diagram":http://github.com/technoweenie/restful-authentication/tree/master/notes/SecurityFramework.png
 * [[Authentication]] -- Lets a visitor identify herself (and lay  claim to her corresponding Roles and measure of Trust)
 * "Trust Metrics":Trustification -- Confidence we can rely on the outcomes of this visitor's actions.
