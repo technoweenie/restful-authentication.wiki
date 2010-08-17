@@ -1,0 +1,5 @@
+
+* To use "Restful Authentication":http://github.com/technoweenie/restful-authentication/wikis/new with "HAML":http://haml.hamptoncatlin.com, see "zachinglis' fork":http://github.com/zachinglis/restful-authentication/tree/master
+
+* OpenID:
+** Read "Ben Curtis's excellent intro":http://www.bencurtis.com/archives/2007/03/rails-openid-and-acts-as-authenticated/ to using OpenID on top of restful_authentication
