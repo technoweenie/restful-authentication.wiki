@@ -47,7 +47,13 @@ From
 
 * http://agilewebdevelopment.com/plugins/access
 
-* http://robzon.aenima.pl/2007/12/base-auth-is-out.html
+* <b>Base Auth</b>
+
+  Moved to GitHub recently and seen some more development (features):
+  http://github.com/aenima/base-auth/tree/master
+
+  Links below still work, but are pretty much deprecated (subversion repo is not maintained anymore and will probably be put down):
+  http://robzon.aenima.pl/2007/12/base-auth-is-out.html
   http://agilewebdevelopment.com/plugins/base_auth
   http://base-auth.googlecode.com/svn/trunk/
   40 votes
