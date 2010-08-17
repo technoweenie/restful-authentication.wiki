@@ -103,19 +103,18 @@ To use:
   Activation Code through email.
 
 * --stateful: Builds in support for acts_as_state_machine and generates
-  activation code.  (--stateful implies --include-activation).
+  activation code.  (@--stateful@ implies @--include-activation@).
     http://www.vaporbase.com/postings/stateful_authentication
-  Passing --skip-migration will skip the user migration, and --skip-routes will
+  Passing @--skip-migration@ will skip the user migration, and @--skip-routes@ will
   skip resource generation -- both useful if you've already run this generator.
 
 * --rspec: Generate RSpec tests and Stories in place of standard rails tests.
-  This requires the RSpec and Rspec-on-rails plugins:
-    http://rspec.info/
+  This requires the "RSpec and Rspec-on-rails plugins":http://rspec.info/
   (make sure you "./script/generate rspec" after installing RSpec.)  The rspec
   and story suite are much more thorough than the rails tests, and changes are
   unlikely to be backported.
 
-* --old-passwords: Use the older password scheme (see COMPATIBILITY, above)
+* --old-passwords: Use the older password scheme (see [[#COMPATIBILITY]], above)
 
 * --skip-migration: Don't generate a migration file for this model
 
@@ -127,13 +126,14 @@ To use:
 h2. After installing
 
 The below assumes a Model named 'User' and a Controller named 'Session'; please
-alter to suit. There are additional security minutae in notes/README-Tradeoffs
+alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
 -- only the paranoid or the curious need bother, though.
 
 * Add these familiar login URLs to your @config/routes.rb@ if you like:
-  @  map.signup  '/signup', :controller => 'users',   :action => 'new' @
-  @  map.signin  '/login',  :controller => 'session', :action => 'new' @
-  @  map.signout '/logout', :controller => 'session', :action => 'destroy' @
+
+     map.signup  '/signup', :controller => 'users',   :action => 'new' @
+     map.signin  '/login',  :controller => 'session', :action => 'new' @
+     map.signout '/logout', :controller => 'session', :action => 'destroy' @
 
 * With @--include-activation@, also add to your @config/routes.rb@:
 
