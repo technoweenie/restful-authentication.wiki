@@ -26,7 +26,6 @@ Please submit any bugs or annoyances over there.
 ***************************************************************************
 This page has notes on
 * "Installation":#INSTALL
-* "Compatibility Warning":#COMPATIBILITY
 * "New Features":#AWESOME
 * "After installing":#POST-INSTALL
 
