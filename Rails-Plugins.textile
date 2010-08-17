@@ -47,6 +47,8 @@ From
 
 * http://agilewebdevelopment.com/plugins/access
 
+* http://github.com/stffn/declarative_authorization/
+
 * <b>Base Auth</b>
 
   Moved to GitHub recently and seen some more development (features):
