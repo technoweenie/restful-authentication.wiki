@@ -67,38 +67,13 @@ h3. Other
 
 ***************************************************************************
 <a id="COMPATIBILITY"/> </a>
-h2. Errors when using Rails 2.1.0
+h2. "not a valid constant name" errors
 
 If you get this error:
 
 <pre>NameError ("Plugins::Restful-authentication::Lib" is not a valid constant name!)</pre>
 
-...you will have to monkey-patch Rails. This restful-authentication plugin has a "-" character in the name for some strange reason and Rails does not seem to like that.
-
-Create a file <b>config/initializers/rails_monkey_patch.rb</b> containing the following:
-<pre><code>
-module Dependencies
-  
-  def qualified_const_defined?(path)
-    raise NameError, "#{path.inspect} is not a valid constant name!" unless
-      /^(::)?([A-Z][\w\-]*)(::[A-Z][\w\-]*)*$/ =~ path
-
-    names = path.to_s.split('::')
-    names.shift if names.first.empty?
-
-    # We can't use defined? because it will invoke const_missing for the parent
-    # of the name we are checking.
-    names.inject(Object) do |mod, name|
-      return false unless uninherited_const_defined?(mod, name)
-      mod.const_get name
-    end
-    return true
-  end
-
-end
-</code></pre>
-
-An easier solution is to simply rename vendor/plugins/authentication-plugin to vendor/plugins/authentication
+...rename vendor/plugins/authentication-plugin to something without a hyphen character (like 'authentication' or 'restful_authentication'). Hopefully the maintainers will consider renaming this plugin.
 
 h2. Non-backwards compatible Changes
 
