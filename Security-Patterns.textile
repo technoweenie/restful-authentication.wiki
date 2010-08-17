@@ -7,6 +7,12 @@ Better than anything you'll read below on the subject:
 * [[http://www.coresecuritypatterns.com/patterns.htm]]
 * "Authentication and Identification,":http://www.downes.ca/post/12 by Stephen Downes **Highly Recommended**
 
+h2. Diagram
+
+See the file notes/SecurityFramework.png
+
+!http://github.com/mrflip/restful-authentication/tree/master/notes/SecurityFramework.png?raw=true!:http://github.com/mrflip/restful-authentication/tree/master/notes/SecurityFramework.png
+
 h2. Terms
 
 * Identification: "Who are you?" Assign this visitor a name and an associated
@@ -61,7 +67,7 @@ h2. Terms
 
 h2. Concept
 
-@@  The below is a mixture of half-baked, foolish and incomplete. Just sos you know. @@
+@@  The below is a mixture of half-baked, foolish and incomplete. Just sos you know. @
 
 
 * Identity here will mean 'online presence' -- user account, basically.
@@ -97,36 +103,42 @@ only let them post to Ye Flaming Pitte of Flamage.
 
 * We can to reasonable satisfaction authenticate a token: only grant that
   identity to visitors who bear that token.  So this part is fine:
-  @  person   (token)<- identity@
+
+    person   (token)<- identity
 
 * But we have no control over authentication token - identity correspondence.
   This part is broken:
-    person x (token)<- identity@
+    person x (token)<- identity
 
 * The only one who does have that control is the person behind that identity.
   They can reasonably guarantee
-  @  person ->(token)<- identity@
+
+    person ->(token)<- identity
 
 * If that person is going to be in your community, they have an interest in
   their identity: they want to be known as someone who isn't a punk, or doesn't
   troll, or does troll and better than anyone, or won't rat you out to the cops.
   The actions of a person are moderated by their interest in maintaining their
   reputation:
-  @  past actions -> reputation ->person@
+
+    past actions -> reputation ->person
 
 * So give up authorization in favor of auditing and recoverability, and
   authorize based on reputation -- on the past behavior and vouchsafes offered
   by the identity,
-  @  reputation -> trust -> permissions ->actions@
+
+    reputation -> trust -> permissions ->actions
 
 * They want to know that they have full control of their identity; among other
   things, privacy and an understanding that nobody can act without permission on
   their behalf. In fact, we can assure that only a token-holder can assume the
   corresponding identity:
-  @ person ->(token)<->identity ->(trust) actions ->reputation ->person@
+
+    person ->(token)<->identity ->(trust) actions ->reputation ->person
 
 * poop
-  @  reputation ->trust@
+
+    reputation ->trust
 
 
 So we need to
@@ -135,6 +147,9 @@ So we need to
 * Recover gracefully if it goes wrong.
 
 Instead of
-  @authorization -> user -> token -> identity@
+
+  authorization -> user -> token -> identity
+
 we assign roles based on
-  @authorization <- trust <- reputation <- identity <- token <- person@
+
+  authorization <- trust <- reputation <- identity <- token <- person
