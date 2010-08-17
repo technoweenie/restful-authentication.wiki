@@ -103,13 +103,14 @@ To use:
   Activation Code through email.
 
 * --stateful: Builds in support for acts_as_state_machine and generates
-  activation code.  (@--stateful@ implies @--include-activation@).
-    http://www.vaporbase.com/postings/stateful_authentication
-  Passing @--skip-migration@ will skip the user migration, and @--skip-routes@ will
-  skip resource generation -- both useful if you've already run this generator.
+  activation code.  (@--stateful@ implies @--include-activation@). Based on the
+  idea at [[http://www.vaporbase.com/postings/stateful_authentication]]. Passing
+  @--skip-migration@ will skip the user migration, and @--skip-routes@ will skip
+  resource generation -- both useful if you've already run this generator.
 
 * --rspec: Generate RSpec tests and Stories in place of standard rails tests.
-  This requires the "RSpec and Rspec-on-rails plugins":http://rspec.info/
+  This requires the
+    "RSpec and Rspec-on-rails plugins":http://rspec.info/
   (make sure you "./script/generate rspec" after installing RSpec.)  The rspec
   and story suite are much more thorough than the rails tests, and changes are
   unlikely to be backported.
