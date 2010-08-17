@@ -70,13 +70,14 @@ ten times longer; hash 100,000 times and an attack takes 100,000 times longer.
 
 Now, adding even a 0.2s delay to page requests isn't justifiable for most online
 applications, and storing r is unnecessary (at least on your first design
-iteration).  But 
-  On a 1G Slicehost already under moderate load:
+iteration).  But on a 1G Slicehost already under moderate load:<nowiki><pre>
+
   irb(main):005:0> puts Time.now; (10**6).times{ secure_digest(Time.now, rand) }; puts Time.now
   Fri May 16 08:26:16 +0000 2008
   Fri May 16 08:30:58 +0000 2008
   => 280s/1M ~= 0.000_3 ms / digest
-A modest 10 (the default here) foldings makes brute forcing, even given the site
+
+</pre></nowiki>A modest 10 (the default here) foldings makes brute forcing, even given the site
 key and database, 10 times harder at a 3ms penalty.  An app that otherwise
 serves 100 reqs/s is reduced to 78 signin reqs/s; an app that does 10reqs/s is
 reduced to 9.7 signin reqs/s
@@ -110,9 +111,16 @@ We restrict login names to only contain the characters
 <nowiki>A-Za-z0-9.-_@</nowiki> This allows (most) email addresses and is safe
 for urls, database expressions (the at sign, technically reserved in a url, will
 survive in most browsers).  If you want to be more permissive:
-*  "URL-legal characters":http://www.blooberry.com/indexdot/html/topics/urlencoding.htm are <nowiki>-_.!~*'()</nowiki>
-*  "XML-legal characters":http://www.sklar.com/blog/archives/96-XML-vs.-Control-Characters.html are <nowiki>Char ::= #x9 | #xA | #xD | [#x20-#xD7FF] | [#xE000-#xFFFD] | [#x10000-#x10FFFF]</nowiki>
-*  "Email-address legal characters":http://tools.ietf.org/html/rfc2822#section-3.4.1 are <nowiki>0-9a-zA-Z!#\$%\&\'\*\+_/=\?^\-`\{|\}~\.</nowiki> but see "this discussion of what is sane"http://www.regular-expressions.info/email.html (as opposed to legal)
+
+*  "URL-legal characters":http://www.blooberry.com/indexdot/html/topics/urlencoding.htm are 
+    <nowiki>-_.!~*'()</nowiki>
+
+*  "XML-legal characters":http://www.sklar.com/blog/archives/96-XML-vs.-Control-Characters.html are 
+    <nowiki>Char ::= #x9 | #xA | #xD | [#x20-#xD7FF] | [#xE000-#xFFFD] | [#x10000-#x10FFFF]</nowiki>
+
+*  "Email-address legal characters":http://tools.ietf.org/html/rfc2822#section-3.4.1 are 
+    <nowiki>0-9a-zA-Z!#\$%\&\'\*\+_/=\?^\-`\{|\}~\.</nowiki> 
+    but see "this discussion of what is sane"http://www.regular-expressions.info/email.html (as opposed to legal)
 
 We restrict email addresses to match only those actually seen in the wild,
 invalidating some that are technically allowed (characters such as % and ! that
