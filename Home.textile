@@ -40,7 +40,7 @@ These best version of the release notes are in the notes/ directory in the
 "source code":http://github.com/technoweenie/restful-authentication/tree/master
 -- look there for the latest version.  The wiki versions are taken (manually)
 from there.
-
+  
 ***************************************************************************
 <a id="AWESOME"/> </a>
 h2. Exciting new features
@@ -128,7 +128,7 @@ To use:
   (make sure you "./script/generate rspec" after installing RSpec.)  The rspec
   and story suite are much more thorough than the rails tests, and changes are
   unlikely to be backported.
-
+  
 * --old-passwords: Use the older password scheme (see [[#COMPATIBILITY]], above)
 
 * --skip-migration: Don't generate a migration file for this model
@@ -146,26 +146,30 @@ alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
 
 * Add these familiar login URLs to your @config/routes.rb@ if you like:
 
-     @ 
-     map.signup  '/signup', :controller => 'users',   :action => 'new' 
-     map.signin  '/login',  :controller => 'session', :action => 'new'
-     map.signout '/logout', :controller => 'session', :action => 'destroy' 
-     @
+	<pre><code> 
+	map.signup  '/signup', :controller => 'users',   :action => 'new' 
+	map.signin  '/login',  :controller => 'session', :action => 'new'
+	map.signout '/logout', :controller => 'session', :action => 'destroy' 
+	</code></pre>
 
 * With @--include-activation@, also add to your @config/routes.rb@:
 
-    map.activate '/activate/:activation_code', :controller => 'users', :action => 'activate', :activation_code => nil) 
+	<pre><code> 
+	map.activate '/activate/:activation_code', :controller => 'users', :action => 'activate', :activation_code => nil 
+	</code></pre> 
 
   and add an observer to @config/environment.rb@:
+  
+    @ config.active_record.observers = :users_observer @
 
-    config.active_record.observers = :users_observer
-
-* With @--stateful@, add an observer to config/environment.rb:
-
-    config.active_record.observers = :user_observer
-
+* With @--stateful@, add an observer to config/environment.rb:
+  
+    <pre><code> 
+	config.active_record.observers = :user_observer
+    </code></pre>
+	
   and modify the users resource line to read
-
+  
     map.resources :users, :member => { :suspend   => :put,
                                        :unsuspend => :put,
                                        :purge     => :delete } 
@@ -174,3 +178,4 @@ alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
   gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like
   '/config/initializers/site_keys.rb' to your .gitignore or do the svn ignore
   dance), but make sure you DO keep it backed up somewhere safe.
+
