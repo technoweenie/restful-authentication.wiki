@@ -38,9 +38,9 @@ See the "wiki":http://github.com/technoweenie/restful-authentication/wikis/home
 (or the notes/ directory) if you want to learn more about:
 
 * "Extensions, Addons and Alternatives":addons such as HAML templates
-* "Security Design Patterns":security-patterns with "snazzy diagram":http://github.com/technoweenie/restful-authentication/tree/master/notes/SecurityFramework.png
+* [["Security Design Patterns":security-patterns]] with "snazzy diagram":http://github.com/technoweenie/restful-authentication/tree/master/notes/SecurityFramework.png
 * [[Authentication]] -- Lets a visitor identify herself (and lay  claim to her corresponding Roles and measure of Trust)
-* "Trust Metrics":Trustification -- Confidence we can rely on the outcomes of this visitor's actions.
+* [["Trust Metrics":Trustification]] -- Confidence we can rely on the outcomes of this visitor's actions.
 * [[Authorization]] and Policy -- Based on trust and identity, what actions may this visitor perform?
 * [[Access Control]] -- How the Authorization policy is actually enforced in your code (A: hopefully without turning it into  a spaghetti of if thens)
 * [[Rails Plugins]] for Authentication, Trust,  Authorization and Access Control
