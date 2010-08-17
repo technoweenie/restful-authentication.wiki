@@ -1,4 +1,4 @@
-h1. Restful Authentication Generator
+h1. "Restful Authentication Generator":http://github.com/technoweenie/restful-authentication
 
 This widely-used plugin provides a foundation for securely managing user
 authentication:
