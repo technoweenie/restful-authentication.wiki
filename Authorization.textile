@@ -151,3 +151,8 @@ Reference Monitor (SecPatt p256)
 * Obligations
 **  Audit 	-- (observer)
 
+h2. Notes from SAML
+
+* Divided into providers and consumers of information
+* Authorization works by request messages and decision responses
+* Roles are Policy Decision Points (PDP) and Policy Enforcement Points (PEP)
