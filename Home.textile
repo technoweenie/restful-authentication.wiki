@@ -74,14 +74,6 @@ h3. Other
 * Minor security fixes -- see CHANGELOG
 
 ***************************************************************************
-<a id="COMPATIBILITY"/> </a>
-h2. "not a valid constant name" errors
-
-If you get this error:
-
-<pre>NameError ("Plugins::Restful-authentication::Lib" is not a valid constant name!)</pre>
-
-...rename vendor/plugins/authentication-plugin to something without a hyphen character (like 'authentication' or 'restful_authentication'). Hopefully the maintainers will consider renaming this plugin.
 
 h2. Non-backwards compatible Changes
 
@@ -111,7 +103,9 @@ h2. Installation
 This is a basic restful authentication generator for rails, taken from
 acts as authenticated.  Currently it requires Rails 1.2.6 or above.
 
-To use:
+**IMPORTANT FOR RAILS > 2.1 USERS** -- you should check out the code to have an _underscore_ and not _dash_ in its name: either use <code>git clone git://github.com/technoweenie/restful-authentication.git restful_authentication</code>, or rename the plugin's directory to be <code>restful_authentication</code> after fetching it.  Otherwise, you will see <code>NameError ("Plugins::Restful-authentication::Lib" is not a valid constant name!)</code> -- see "the lighthouse tracker ticket":http://rails_security.lighthouseapp.com/projects/15332-restful_authentication/tickets/2-not-a-valid-constant-name-errors#ticket-2-2
+
+To use the generator:
 
   ./script/generate authenticated user sessions \
     --include-activation \
