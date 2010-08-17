@@ -73,9 +73,9 @@ If you get this error:
 
 <pre>NameError ("Plugins::Restful-authentication::Lib" is not a valid constant name!)</pre>
 
-...you will have to monkey-patch Rails. This plugin has a "-" character in the name for some strange reason and Rails does not like that.
+...you will have to monkey-patch Rails. This restful-authentication plugin has a "-" character in the name for some strange reason and Rails does not seem to like that.
 
-Create a file <pre>config/initializers/rails_monkey_patch.rb</pre> containing the following:
+Create a file <b>config/initializers/rails_monkey_patch.rb</b> containing the following:
 <pre><code>
 module Dependencies
   
