@@ -113,6 +113,13 @@ acts as authenticated.  Currently it requires Rails 1.2.6 or above.
 * either use <code>git clone git://github.com/technoweenie/restful-authentication.git restful_authentication</code> 
 * or rename the plugin's directory to be <code>restful_authentication</code> after fetching it.
 
+If you're using git as your source control, be aware that just checking out the repository with the command above will not allow you to include the plugin files in your project. You have two options.
+1. Checkout into vendor/rails using <code>git clone git://github.com/technoweenie/restful-authentication.git restful_authentication</code> and delete the .git folder inside the directory. (This will break the connection with the github repository, and allow you to include the code into your project with git add)
+2. Use git submodule. From the top level of your project, add the plugin <code>git submodule add git://github.com/technoweenie/restful-authentication.git vendor/plugins/restful_authentication</code>. This will create a reference link to the repository, which can be save into your project. You will need to let capistrano know that you want to update submodules on deploy.
+
+git-submodule docs
+:http://www.kernel.org/pub/software/scm/git/docs/git-submodule.html
+
 To use the generator:
 
   ./script/generate authenticated user sessions \
