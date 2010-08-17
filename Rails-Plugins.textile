@@ -17,6 +17,8 @@ From
 
 * http://github.com/jbarket/restful-authorization/tree/master
 
+* http://github.com/DocSavage/rails-authorization-plugin/tree/master
+
 * http://agilewebdevelopment.com/plugins/rolerequirement
   http://code.google.com/p/rolerequirement/
   http://rolerequirement.googlecode.com/svn/tags/role_requirement/
@@ -59,12 +61,6 @@ From
   http://agilewebdevelopment.com/plugins/base_auth
   http://base-auth.googlecode.com/svn/trunk/
   40 votes
-
-* http://agilewebdevelopment.com/plugins/authorization
-  http://www.writertopia.com/developers/authorization
-  http://github.com/DocSavage/rails-authorization-plugin/tree/master
-  Opaque policy descriptions
-  19 votes
 
 * http://github.com/shuber/access_control_list/
   Not much there yet
