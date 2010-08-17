@@ -1,0 +1,13 @@
+h2. Switching from acts_as_state_machine to AASM
+
+All the code generated for --stateful is also the same code generated for AASM, with the exception of your user model's decision of which state machine to include.  So at the top of user.rb (or whatever *your* user model is), change this:
+
+<pre>
+   include Authorization::StatefulRoles
+</pre>
+to this:
+<pre>
+   include Authorization::AasmRoles
+</pre>
+
+Make sure you install aasm and follow other setup recommendations, as described elsewhere in this wiki.  And, if you didn't generate with --stateful before, then you'll need more extensive adjustments than this.
