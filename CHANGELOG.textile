@@ -1,3 +1,6 @@
+h1. Internal Changes to code
+
+As always, this is just a copy-and-pasted version of the CHANGELOG file in the source code tree.
 
 h2. Changes for the May, 2008 version of restful-authentication
 
@@ -8,6 +11,7 @@ h3. Changes to user model
 * **Much** stricter login and email validation
 * put length constraints in migration too
 * password in 6, 40
+* salt and remember_token now much less predictability
 
 h3. Changes to session_controller
 
