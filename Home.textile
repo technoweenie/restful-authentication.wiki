@@ -135,7 +135,6 @@ To use:
 
 * --skip-routes: Don't generate a resource line in @config/routes.rb@
 
-
 ***************************************************************************
 <a id="POST-INSTALL"/> </a>
 h2. After installing
@@ -148,8 +147,8 @@ alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
 
 	<pre><code> 
 	map.signup  '/signup', :controller => 'users',   :action => 'new' 
-	map.signin  '/login',  :controller => 'session', :action => 'new'
-	map.signout '/logout', :controller => 'session', :action => 'destroy' 
+	map.login  '/login',  :controller => 'session', :action => 'new'
+	map.logout '/logout', :controller => 'session', :action => 'destroy' 
 	</code></pre>
 
 * With @--include-activation@, also add to your @config/routes.rb@:
@@ -178,4 +177,3 @@ alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
   gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like
   '/config/initializers/site_keys.rb' to your .gitignore or do the svn ignore
   dance), but make sure you DO keep it backed up somewhere safe.
-
