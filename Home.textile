@@ -233,4 +233,4 @@ alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
   '/config/initializers/site_keys.rb' to your .gitignore or do the svn ignore
   dance), but make sure you DO keep it backed up somewhere safe.
 
-* See "this gist":http://gist.github.com/16529 if you want to allow login from both username and email.
+* See "this gist":http://gist.github.com/16529 if you want to allow login from both username and email and if you are using the stateful option when generating the plugin files. If you're not using the stateful option check "this gist":http://gist.github.com/4298 
