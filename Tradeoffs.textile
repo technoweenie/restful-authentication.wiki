@@ -126,7 +126,7 @@ We restrict email addresses to match only those actually seen in the wild,
 invalidating some that are technically allowed (characters such as % and ! that
 date back to UUCP days.  The line to allow all RFC-2822 emails is commented out,
 so feel free to enable it, or remove this validation.  See "this discussion of
-what is sane"http://www.regular-expressions.info/email.html as opposed to what
+what is sane":http://www.regular-expressions.info/email.html as opposed to what
 is legal.  Also understand that this is just a cursory bogus-input check --
 there's no guarantee that this email matches an account or is even well-formed.
 
