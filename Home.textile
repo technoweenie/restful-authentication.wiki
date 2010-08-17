@@ -67,6 +67,37 @@ h3. Other
 
 ***************************************************************************
 <a id="COMPATIBILITY"/> </a>
+h2. Errors when using Rails 2.1.0
+
+If you get this error:
+
+<pre>NameError ("Plugins::Restful-authentication::Lib" is not a valid constant name!)</pre>
+
+...you will have to monkey-patch Rails. This plugin has a "-" character in the name for some strange reason and Rails does not like that.
+
+Create a file <pre>config/initializers/rails_monkey_patch.rb</pre> containing the following:
+<pre><code>
+module Dependencies
+  
+  def qualified_const_defined?(path)
+    raise NameError, "#{path.inspect} is not a valid constant name!" unless
+      /^(::)?([A-Z][\w\-]*)(::[A-Z][\w\-]*)*$/ =~ path
+
+    names = path.to_s.split('::')
+    names.shift if names.first.empty?
+
+    # We can't use defined? because it will invoke const_missing for the parent
+    # of the name we are checking.
+    names.inject(Object) do |mod, name|
+      return false unless uninherited_const_defined?(mod, name)
+      mod.const_get name
+    end
+    return true
+  end
+
+end
+</code></pre>
+
 h2. Non-backwards compatible Changes
 
 Here are a few changes in the May 2008 release that increase "Defense in Depth"
