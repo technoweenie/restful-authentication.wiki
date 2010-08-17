@@ -119,7 +119,7 @@ To use:
 
 * --skip-migration: Don't generate a migration file for this model
 
-* --skip-routes: Don't generate a resource line in config/routes.rb
+* --skip-routes: Don't generate a resource line in @config/routes.rb@
 
 
 ***************************************************************************
@@ -130,22 +130,22 @@ The below assumes a Model named 'User' and a Controller named 'Session'; please
 alter to suit. There are additional security minutae in notes/README-Tradeoffs
 -- only the paranoid or the curious need bother, though.
 
-* Add these familiar login URLs to your config/routes.rb if you like:
-    map.signup  '/signup', :controller => 'users',   :action => 'new'
-    map.signin  '/login',  :controller => 'session', :action => 'new'
-    map.signout '/logout', :controller => 'session', :action => 'destroy'
+* Add these familiar login URLs to your @config/routes.rb@ if you like:
+  @  map.signup  '/signup', :controller => 'users',   :action => 'new' @
+  @  map.signin  '/login',  :controller => 'session', :action => 'new' @
+  @  map.signout '/logout', :controller => 'session', :action => 'destroy' @
 
-* With --include-activation, also add to your config/routes.rb:
-    map.activate '/activate/:activation_code', :controller => 'users', :action => 'activate', :activation_code => nil)
-  and add an observer to config/environment.rb:
-    config.active_record.observers = :users_observer
+* With @--include-activation@, also add to your @config/routes.rb@:
+  @  map.activate '/activate/:activation_code', :controller => 'users', :action => 'activate', :activation_code => nil) @
+  and add an observer to @config/environment.rb@:
+  @  config.active_record.observers = :users_observer@
 
-* With --stateful, add an observer to config/environment.rb:
-    config.active_record.observers = :user_observer
+* With @--stateful@, add an observer to config/environment.rb:
+  @  config.active_record.observers = :user_observer @
   and modify the users resource line to read
-    map.resources :users, :member => { :suspend   => :put,
+  @  map.resources :users, :member => { :suspend   => :put,
                                        :unsuspend => :put,
-                                       :purge     => :delete }
+                                       :purge     => :delete } @
 
 * If you use a public repository for your code (such as github, rubyforge,
   gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like
