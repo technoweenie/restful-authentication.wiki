@@ -16,16 +16,12 @@ Several features were updated in May, 2008.
   !! important: if you upgrade your site, existing user account !!
   !! passwords will stop working unless you use --old-passwords !!
 
-***************************************************************************
-
 h2. Issue Tracker
 
 Please submit any bugs or annoyances on the lighthouse tracker at
 * "http://rails_security.lighthouseapp.com/projects/15332-restful_authentication/overview":http://rails_security.lighthouseapp.com/projects/15332-restful_authentication/overview
 
 For anything simple, please github message both maintainers, Rick Olson ("technoweenie":http://github.com/technoweenie) and Flip Kromer ("mrflip":http://github.com/mrflip).
-
-***************************************************************************
 
 h2. Documentation
 
@@ -48,15 +44,9 @@ See the "wiki":http://github.com/technoweenie/restful-authentication/wikis/home
 * [[CHANGELOG]] -- Summary of changes to internals
 * [[TODO]] -- Ideas for how you can help
 
-These best version of the release notes are in the notes/ directory in the
-"source code":http://github.com/technoweenie/restful-authentication/tree/master
--- look there for the latest version.  The wiki versions are taken (manually)
-from there.
+These best version of the release notes are in the notes/ directory in the "source code":http://github.com/technoweenie/restful-authentication/tree/master -- look there for the latest version.  The wiki versions are taken (manually) from there.
 
-***************************************************************************
-
-<a id="AWESOME"/> </a>
-h2. Exciting new features
+h2. Exciting new features <a name="AWESOME"></a>
 
 h3. Stories
 
@@ -78,8 +68,6 @@ h3. Other
 * Stricter email, login field validation
 * Minor security fixes -- see CHANGELOG
 
-***************************************************************************
-
 h2. Non-backwards compatible Changes
 
 Here are a few changes in the May 2008 release that increase "Defense in Depth"
@@ -92,22 +80,15 @@ but may require changes to existing accounts
 
 h3. Passwords
 
-The new password encryption (using a site key salt and stretching) will break
-existing user accounts' passwords.  We recommend you use the --old-passwords
-option or write a migration tool and submit it as a patch.  See the
-[[Tradeoffs]] note for more information.
+The new password encryption (using a site key salt and stretching) will break existing user accounts' passwords.  We recommend you use the @--old-passwords@ option or write a migration tool and submit it as a patch.  See the [[Tradeoffs]] note for more information.
 
 h3. Validations
 
 By default, email and usernames are validated against a somewhat strict pattern; your users' values may be now illegal.  Adjust to suit.
 
-***************************************************************************
+h2. Installation <a name="INSTALL"></a>
 
-<a id="INSTALL"/> </a>
-h2. Installation
-
-This is a basic restful authentication generator for rails, taken from
-acts as authenticated.  Currently it requires Rails 1.2.6 or above.
+This is a basic restful authentication generator for rails, taken from acts as authenticated.  Currently it requires Rails 1.2.6 or above.
 
 **IMPORTANT FOR RAILS > 2.1 USERS** To avoid a @NameError@ exception ("lighthouse tracker ticket":http://rails_security.lighthouseapp.com/projects/15332-restful_authentication/tickets/2-not-a-valid-constant-name-errors#ticket-2-2), check out the code to have an _underscore_ and not _dash_ in its name: 
 * either use <code>git clone git://github.com/technoweenie/restful-authentication.git restful_authentication</code> 
@@ -116,7 +97,6 @@ acts as authenticated.  Currently it requires Rails 1.2.6 or above.
 If you're using git as your source control, be aware that just checking out the repository with the command above will not allow you to include the plugin files in your project. You have two options.
 # Checkout into @vendor/plugins@ using <code>git clone git://github.com/technoweenie/restful-authentication.git restful_authentication</code> and delete the .git folder inside the directory. (This will break the connection with the github repository, and allow you to include the code into your project with git add)
 # Use git submodule. From the top level of your project, add the plugin <code>git submodule add git://github.com/technoweenie/restful-authentication.git vendor/plugins/restful_authentication</code>. This will create a reference link to the repository, which can be save into your project. You will need to let capistrano know that you want to update submodules on deploy via <code>set :git_enable_submodules, 1</code>.
-
 
 "git-submodule docs":http://www.kernel.org/pub/software/scm/git/docs/git-submodule.html
 
@@ -155,27 +135,23 @@ To use the generator:
   config.gem "rubyist-aasm", :lib => "aasm", :source => "http://gems.github.com"
   </code></pre>
   to @config/environment.rb@ for use in projects that use rails >=2.1.0
-
+  
 * --rspec: Generate RSpec tests and Stories in place of standard rails tests.
   This requires the
     "RSpec and Rspec-on-rails plugins":http://rspec.info/
   (make sure you "./script/generate rspec" after installing RSpec.)  The rspec
   and story suite are much more thorough than the rails tests, and changes are
   unlikely to be backported.
-
+  
 * --old-passwords: Use the older password scheme (see [[#COMPATIBILITY]], above)
 
 * --skip-migration: Don't generate a migration file for this model
 
 * --skip-routes: Don't generate a resource line in @config/routes.rb@
 
-***************************************************************************
-<a id="POST-INSTALL"/> </a>
-h2. After installing
+h2. After installing <a name="POST-INSTALL"></a>
 
-The below assumes a Model named 'User' and a Controller named 'Session'; please
-alter to suit. There are additional security minutae in @notes/README-Tradeoffs@
--- only the paranoid or the curious need bother, though.
+The below assumes a Model named 'User' and a Controller named 'Session'; please alter to suit. There are additional security minutae in @notes/README-Tradeoffs@ -- only the paranoid or the curious need bother, though.
 
 h3.  Add named routes and pretty URLs:
 
@@ -199,7 +175,7 @@ If you used @--include-activation@, also include a route for the activation URL:
 h3.  Add an observer to generate activation codes
 
 If you generated with @--include-activation@, @--stateful@ or @--aasm@, you'll need to enable an observer to catch record-creation and record-modification events.  In @config/environment.rb@:
-
+ 
     <pre><code> 
     config.active_record.observers = :user_observer
     </code></pre> 
@@ -217,10 +193,7 @@ If you used @--stateful@ or @--aasm@ when generation, you need to ensure that a 
 
 h3. Activation code does not match?
 
-There have been some reports that the sent activation_code does not match
-with the one stored in the database.  If this is happening to you, two solutions 
-exist for this:  [[Switching from --stateful to --aasm]] is one that is reported to do the job, and 
-forcing a reload of the user object prior to the email send is another.  
+There have been some reports that the sent activation_code does not match with the one stored in the database.  If this is happening to you, two solutions exist for this:  [[Switching from --stateful to --aasm]] is one that is reported to do the job, and forcing a reload of the user object prior to the email send is another.  
 
 You can force a reload something like this:
 
@@ -239,10 +212,7 @@ You can force a reload something like this:
 
 h3. IMPORTANT Security Recommendation:
 
-If you use a public repository for your code (such as github, rubyforge,
-gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like
-'/config/initializers/site_keys.rb' to your .gitignore or do the svn ignore
-dance), but make sure you DO keep it backed up somewhere safe.
+If you use a public repository for your code (such as github, rubyforge, gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like '/config/initializers/site_keys.rb' to your .gitignore or do the svn ignore dance), but make sure you DO keep it backed up somewhere safe.
 
 h3. Logging in with either username or email
 
