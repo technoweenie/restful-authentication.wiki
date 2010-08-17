@@ -4,8 +4,8 @@ Better than anything you'll read below on the subject:
 
 * "The OWASP Guide to Building Secure Web Applications":http://www.owasp.org/index.php/Category:OWASP_Guide_Project
 * "Secure Programming for Linux and Unix HOWTO":http://www.dwheeler.com/secure-programs/Secure-Programs-HOWTO/web-authentication.html
-* [[http://www.coresecuritypatterns.com/patterns.htm]]
-* "Authentication and Identification,":http://www.downes.ca/post/12 by Stephen Downes **Highly Recommended**
+* [http://www.coresecuritypatterns.com/patterns.htm]
+* Stephen Downes' article on "Authentication and Identification":http://www.downes.ca/post/12
 
 h2. Snazzy Diagram
 
@@ -21,54 +21,55 @@ h2. Terms
   bq. "Behold. I am not Gandalf the Grey, whom you betrayed, I am Gandalf the White,
   who has returned from death." -- Tolkien
 
-* Authentication: "Prove it." Verify this visitor matches the claimed identity.
+* Authentication: Verify this visitor matches the claimed identity.
 
   bq. "My name is Werner Brandis. My voice is my password. Verify me." -- Sneakers
 
-* Authorization: "You may do A, B & C, but never D, E, or F" -- Actions this
-  visitor may perfom on a given resource.
-  "Of every tree of the garden thou mayest freely eat: But of the tree of the
-  knowledge of good and evil, thou shalt not eat of it: for in the day that thou
-  eatest thereof thou shalt surely die." -- Gen 2:16-17
-  - http://en.wikipedia.org/wiki/Authorization
+* Authorization: Given a request (Actions+Resource+Environment), decide if it's safe.
 
-* Trust: "You've earned the right to do D and E, but not F" Extent you expect
-  this visitor will act reliably.
-  "A copper! A copper! How d'ya like that, boys? And we went for it. _I_ went
+  bq. "Of every tree of the garden thou mayest freely eat: But of the tree of
+  the knowledge of good and evil, thou shalt not eat of it: for in the day that
+  thou eatest thereof thou shalt surely die." -- Gen 2:16-17
+
+* Trust: Confidence this visitor will act reliably.
+
+  bq. "A copper! A copper! How d'ya like that, boys? And we went for it. _I_ went
   for it. Treated him like a kid brother. And I was gonna split fifty-fifty with
   a copper." -- James Cagney, White Heat
 
-* Reputation from Trust Network: Award trust to this visitor based on what other
-  trusted parties say.
-  "He used my name? In the /street/?  He called me a punk? My name was on the
-  street? When we bounce from this s--t here, Y'all gonna go down on them
+** Reputation from Trust Network: Award trust to this visitor based on what other trusted parties say.
+
+  bq. "He used my name? In the /street/?  He called me a punk? My name was on
+  the street? When we bounce from this s-t here, Y'all gonna go down on them
   corners, let the people know: word did not get back to me. Let 'em know Marlo
   step to any m-f-: Omar, Barksdale, whoever. My name IS my NAME." -- Marlo
   Stansfield, The Wire (paraphrased)
 
 * Reputation from Past Actions:
-  "The man you just killed was just released from prison. He could've f--in'
+
+  bq. "The man you just killed was just released from prison. He could've f-in'
   walked. All he had to do was say my dad's name, but he didn't; he kept his
-  f--ing mouth shut. And did his f--in' time, and he did it like a man. He did
+  f-ing mouth shut. And did his f-in' time, and he did it like a man. He did
   four years for us.  So, Mr. Orange, you're tellin' me this very good friend of
   mine, who did four years for my father, who in four years never made a deal,
   no matter what they dangled in front of him, you're telling me that now, that
   now this man is free, and we're making good on our commitment to him, he's
-  just gonna decide, out of the f--ing blue, to rip us off?" -- Nice Guy Eddie,
+  just gonna decide, out of the f-ing blue, to rip us off?" -- Nice Guy Eddie,
   Reservoir Dogs
 
-* Role
-  - http://en.wikipedia.org/wiki/Role-based_access_control
-  - "Role-Based Access Control FAQ":http://csrc.nist.gov/groups/SNS/rbac/faq.html
-  - "Role Based Access Control and Role Based Security":http://csrc.nist.gov/groups/SNS/rbac/ from the NIST Computer Security Division
+* Access control
 
-* Auditing
+** Role
+  * http://en.wikipedia.org/wiki/Role-based_access_control
+  * "Role-Based Access Control FAQ":http://csrc.nist.gov/groups/SNS/rbac/faq.html
+  * "Role Based Access Control and Role Based Security":http://csrc.nist.gov/groups/SNS/rbac/ from the NIST Computer Security Division
 
-* Recovery
+
+* Auditing & Recovery
 
 h2. Concept
 
-@@  The below is a mixture of half-baked, foolish and incomplete. Just sos you know. @
+@  The below is a mixture of half-baked, foolish and incomplete. Just sos you know. @
 
 * Identity here will mean 'online presence' -- user account, basically.
 * Person will mean the remote endpoint -- whether that's a person or robot or
