@@ -2,6 +2,7 @@ h1. "Restful Authentication Generator":http://github.com/technoweenie/restful-au
 
 This widely-used plugin provides a foundation for securely managing user
 authentication:
+
 * Login / logout
 * Secure password handling
 * Account activation by validating email
