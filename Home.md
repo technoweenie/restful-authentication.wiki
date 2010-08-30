@@ -1,4 +1,4 @@
-# [[Restful Authentication Generator|http://github.com/technoweenie/restful-authentication]]
+# Restful Authentication Generator
 
 (this update should be removed after the merge)
 
