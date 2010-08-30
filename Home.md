@@ -1,5 +1,7 @@
 # [[Restful Authentication Generator|http://github.com/technoweenie/restful-authentication]]
 
+(this update should be removed after the merge)
+
 This widely-used plugin provides a foundation for securely managing user
 authentication:
 
