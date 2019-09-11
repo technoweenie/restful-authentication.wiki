@@ -37,7 +37,7 @@ See the "wiki":http://github.com/technoweenie/restful-authentication/wikis/home
 
 * [[Addons]] -- Extensions, add-ons and alternatives such as HAML templates
 * [[Security Patterns]] with "snazzy diagram":http://github.com/technoweenie/restful-authentication/tree/master/notes/SecurityFramework.png
-* [[Authentication]] -- Lets a visitor identify herself (and lay  claim to her corresponding Roles and measure of Trust)
+* [[Authentication]] -- Lets a visitor identify herself (and lay  claim to her corresponding Roles and measure of Trust) - See "How to setup Two factor authentication":https://secure.wphackedhelp.com/blog/wordpress-two-factor-authentication/  
 * [[Trustification]] (Trust Metrics) -- Confidence we can rely on the outcomes of this visitor's actions.
 * [[Authorization]] and Policy -- Based on trust and identity, what actions may this visitor perform?
 * [[Access Control]] -- How the Authorization policy is actually enforced in your code (A: hopefully without turning it into  a spaghetti of if thens)
@@ -214,7 +214,7 @@ You can force a reload something like this:
 
 h3. IMPORTANT Security Recommendation:
 
-If you use a public repository for your code (such as github, rubyforge, gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like '/config/initializers/site_keys.rb' to your .gitignore or do the svn ignore dance), but make sure you DO keep it backed up somewhere safe.
+If you use a public repository for your code (such as github, rubyforge, gitorious, etc.) make sure to NOT post your site_keys.rb (add a line like '/config/initializers/site_keys.rb' to your .gitignore or do the svn ignore dance), but make sure you DO keep it backed up somewhere safe and actively "track user activity":https://secure.wphackedhelp.com/blog/track-user-activity-in-wordpress/.
 
 h3. Logging in with either username or email
 
